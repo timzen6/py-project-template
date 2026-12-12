@@ -13,7 +13,7 @@ You are syncing this repo with its upstream template **`timzen6/py-project-templ
    - **Missing:** present in the template, absent here.
    - **Outdated:** present here but differing from the template (summarize the delta briefly per file).
    - **Intentionally Project-Specific:** differing by design (project logic, domain code, filled-in placeholder sections, extra pages). List these separately and do NOT propose changing them.
-4. **Hard stop** after writing the report. Output the report path and ask the user which items to apply.
+4. **Hard stop** after writing the report. Output the report path and ask the user which items to apply. **Remind the user to switch to the `build` agent (press `Tab`) before approving and running Step 2** — Step 1 ran under the read-only `plan` agent, while Step 2 edits files and commits.
 
 ## Step 2 — Apply Approved Updates (only after explicit user confirmation)
 

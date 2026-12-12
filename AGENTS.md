@@ -19,6 +19,7 @@ duplicate that content here.
   - **Never commit directly to `main`.** All work happens on a feature branch (`feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `chore/<slug>`) and lands via a Pull Request — this includes plan files in `docs/work/plans/`; there is no exception for committing plans to `main`.
   - Never run blind `git add .` or `git add -A`. Stage modified files explicitly (`git add <file>`).
   - **Never stage or modify** files inside `docs/work/ideas/` unless the user explicitly asks you to.
+- **Verify before finishing:** Always run `uv run just check && uv run just test` after code changes and fix any failures before handing over or opening a PR.
 
 ## Core Engineering Conventions
 
