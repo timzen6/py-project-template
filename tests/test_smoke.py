@@ -1,7 +1,7 @@
-"""Smoke tests for the template package."""
+"""Smoke tests for the template core package (no UI dependencies)."""
 
-from src.app.logic.startpage import get_startpage_content
 from src.main import main
+from src.settings import load_settings
 
 
 def test_main_runs_successfully() -> None:
@@ -9,8 +9,8 @@ def test_main_runs_successfully() -> None:
     assert main([]) == 0
 
 
-def test_startpage_logic_returns_content() -> None:
-    """The start page logic returns a title and a status line."""
-    content = get_startpage_content()
-    assert content["title"]
-    assert "Status" in content["status"]
+def test_load_settings() -> None:
+    """Settings load successfully and expose the documented fields."""
+    settings = load_settings()
+    assert isinstance(settings.app_env, str) and settings.app_env
+    assert isinstance(settings.log_level, str) and settings.log_level

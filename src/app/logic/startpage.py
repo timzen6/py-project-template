@@ -1,6 +1,6 @@
 """Logic for the start page: prepares the data that the view renders."""
 
-from src.app.logic.common import APP_NAME, load_settings
+from src.settings import APP_NAME, load_settings
 
 
 def get_startpage_content() -> dict[str, str]:

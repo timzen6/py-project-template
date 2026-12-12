@@ -1,7 +1,8 @@
-"""Shared building blocks for the app logic layer.
+"""Application settings for the template core.
 
-Logic modules prepare data for the views; they never call Streamlit.
-Settings come from the environment / ``.env`` (see ``.env.example``).
+Settings are loaded from the environment / ``.env`` (see ``.env.example``).
+Kept outside ``src/app/`` so the core package works without the optional
+Streamlit UI.
 """
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
