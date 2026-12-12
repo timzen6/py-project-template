@@ -15,6 +15,24 @@ Ruff, MyPy, Pytest, and an optional Streamlit UI.
 
 ## Quickstart
 
+### Create a new project from this template
+
+Create and clone a new public repository using the GitHub CLI, then run the
+project setup:
+
+```bash
+gh repo create <projektname> --template timzen6/py-project-template --public --clone
+cd <projektname> && devkit repo-setup
+```
+
+To skip the Streamlit setup, pass the optional `--no-streamlit` flag:
+
+```bash
+cd <projektname> && devkit repo-setup --no-streamlit
+```
+
+### Develop this project
+
 ```bash
 # Install dependencies (including the optional Streamlit UI)
 uv sync --extra ui
