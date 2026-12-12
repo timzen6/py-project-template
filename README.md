@@ -17,7 +17,14 @@ Ruff, MyPy, Pytest, and an optional Streamlit UI.
 
 ### Create a new project from this template
 
-Create and clone a new public repository using the GitHub CLI, then run the
+Requires [devkit](https://github.com/timzen6/devkit) — install it once per
+machine (not per project):
+
+```bash
+uv tool install git+https://github.com/timzen6/devkit.git
+```
+
+Then create and clone a new public repository using the GitHub CLI and run the
 project setup:
 
 ```bash
