@@ -44,3 +44,6 @@ py-project-template/
 
 Simple feature → one file per layer (`logic/foo.py` + `views/foo.py`); complex feature →
 a subdirectory package with `__init__.py` (e.g., `logic/stock_detail/`).
+
+**Escape hatch:** very simple pages can skip the MVC split entirely and be implemented in
+a single file (e.g., directly in the page script) — use MVC only when a page needs it.

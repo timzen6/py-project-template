@@ -18,5 +18,6 @@
 
 - **Naming:** All Markdown files use `kebab-case` (e.g., `my-feature-plan.md`).
 - **Plan lifecycle:** Feature plans in `work/plans/` are created via `/plan-feature` and executed via `/implement-plan`. They are temporary: delete the plan file in the final commit of the PR that implements it. Promote lasting architectural decisions to `adr/decisions.md`.
+- **Template drift reports:** `/sync-template` writes its Step 1 scan report to `work/reviews/template-drift-<YYYY-MM-DD>.md`; it is committed on the `chore/sync-template` branch together with the applied updates.
 - **Ideas:** `work/ideas/` is a manual-only scratchpad — AI agents never stage or modify files there unless explicitly asked.
 - **Single doc source:** Setup, stack, and layout are documented once in the root `README.md`; reference it instead of duplicating content here.

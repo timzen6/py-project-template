@@ -1,11 +1,24 @@
 # AGENTS.md — AI Agent Instructions
 
 Reusable conventions for this Python project template. AI agents (OpenCode, and any
-other tool reading this file) must follow these rules. Downstream projects: extend the
-**Project-Specific Rules** section at the bottom instead of editing the generic rules.
+other tool reading this file) must follow these rules. Sections are ordered by importance:
+behavioral rules first (they apply to every task), then code conventions, then optional
+patterns. Downstream projects: extend the **Project-Specific Rules** section at the bottom
+instead of editing the generic rules.
 
 Project overview, tech stack, and layout live in [README.md](README.md) — do not
 duplicate that content here.
+
+## AI Collaboration & Git Rules
+
+- **Directness:** Skip pleasantries and apologies. Jump straight into the solution. Do not explain basic Python concepts.
+- **Read-first strategy:** Gather full context using read-only tools (`read`, `glob`, `grep`, `ls`, `cat`, `git status/diff/log`) before proposing or executing any file edits or write commands. Exhaust read-only investigation before asking for write permissions.
+- **Fail-fast on tools & auth:** If an external CLI, login, or platform command (e.g., `gh`, git remote, cloud auth) fails or hangs, retry at most **once**. If it still fails, stop immediately and ask the user for help instead of looping.
+- **Git hygiene:**
+  - Always use **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`).
+  - **Never commit directly to `main`.** All work happens on a feature branch (`feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `chore/<slug>`) and lands via a Pull Request — this includes plan files in `docs/work/plans/`; there is no exception for committing plans to `main`.
+  - Never run blind `git add .` or `git add -A`. Stage modified files explicitly (`git add <file>`).
+  - **Never stage or modify** files inside `docs/work/ideas/` unless the user explicitly asks you to.
 
 ## Core Engineering Conventions
 
@@ -31,30 +44,19 @@ duplicate that content here.
 - **Typing:** Strict type hints everywhere (MyPy `strict = true`).
 - **Docstrings:** Short docstrings explaining only the *why* and complicated parts — never redundantly restate input/return types that type hints already make clear.
 - **Style:** Keep functions pure where possible; prefer a functional style.
-- **Don't overengineer:** Avoid excessive try/catch blocks and defensive checks — let errors surface. Strive for readability over precautions.
+- **KISS & YAGNI:** Don't overengineer. Keep solutions as simple as possible and build only what is actually needed — avoid excessive try/catch blocks and defensive checks; let errors surface. Strive for readability over precautions.
+- **Suggest refactorings:** When extending a file makes it noticeably more complex, or functionality gets duplicated, proactively **suggest a refactoring** (extract a function, module, or page) instead of piling on more code.
 
 ## Optional Streamlit MVC (`src/app/`)
 
-The template ships an **optional** Streamlit UI skeleton in `src/app/` following a strict
-MVC boundary. In pure-Python projects this whole directory (plus the `ui` extra and
-`.streamlit/`) can be removed.
+The template ships an **optional** Streamlit UI skeleton in `src/app/`. In pure-Python
+projects this whole directory (plus the `ui` extra and `.streamlit/`) can be removed.
 
-- **Pages (`src/app/pages/` + entry script `src/app/00_Startpage.py`):** Thin controllers /
-  entrypoints. NO calculation logic — they wire logic to views and stay minimal.
+- **When to use:** Apply the MVC split when a page actually needs the separation. **Very simple pages can skip MVC** and be implemented in a single file (e.g., directly in the page script).
+- **Pages (`src/app/pages/` + entry script `src/app/00_Startpage.py`):** Thin controllers / entrypoints. NO calculation logic — they wire logic to views and stay minimal.
 - **Logic (`src/app/logic/`):** Pure-Python data fetching, caching, and processing. No `st.*` calls; returns clean Polars DataFrames or plain data.
 - **Views (`src/app/views/`):** Pure UI rendering (Streamlit widgets, Plotly). Receives prepared data; NEVER reads files directly.
 - **Organization rule:** simple feature → single file (e.g., `logic/overview.py` + `views/overview.py`); complex feature → subdirectory package with `__init__.py` (e.g., `logic/stock_detail/`).
-
-## AI Collaboration & Git Rules
-
-- **Directness:** Skip pleasantries and apologies. Jump straight into the solution. Do not explain basic Python concepts.
-- **Read-first strategy:** Gather full context using read-only tools (`read`, `glob`, `grep`, `ls`, `cat`, `git status/diff/log`) before proposing or executing any file edits or write commands. Exhaust read-only investigation before asking for write permissions.
-- **Fail-fast on tools & auth:** If an external CLI, login, or platform command (e.g., `gh`, git remote, cloud auth) fails or hangs, retry at most **once**. If it still fails, stop immediately and ask the user for help instead of looping.
-- **Git hygiene:**
-  - Always use **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`).
-  - **Never commit directly to `main`.** All work happens on a feature branch (`feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `chore/<slug>`) and lands via a Pull Request — this includes plan files in `docs/work/plans/`; there is no exception for committing plans to `main`.
-  - Never run blind `git add .` or `git add -A`. Stage modified files explicitly (`git add <file>`).
-  - **Never stage or modify** files inside `docs/work/ideas/` unless the user explicitly asks you to.
 
 ---
 
