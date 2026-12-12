@@ -31,6 +31,6 @@ uv run just app
 
 ## Layout
 
-- `src/` — package source (`src.main` CLI entrypoint, `src/app/` Streamlit MVC skeleton)
+- `src/` — package source (`src.main` CLI entrypoint, `src/app/` Streamlit MVC skeleton: thin page entrypoints like `00_Startpage.py`, pure-Python `logic/`, rendering `views/`, extra pages in `pages/`)
 - `tests/` — Pytest suite
 - `.github/workflows/ci.yml` — CI quality gate (lint + type-check + tests)
