@@ -59,6 +59,6 @@ uv run just app
 - `src/` — package source (`src.main` CLI entrypoint, `src/app/` Streamlit MVC skeleton: thin page entrypoints like `00_Startpage.py`, pure-Python `logic/`, rendering `views/`, extra pages in `pages/`)
 - `tests/` — Pytest suite
 - `AGENTS.md` — AI agent conventions & rules (loaded via `opencode.json` instructions)
-- `.opencode/commands/` — custom OpenCode slash commands (`/plan-feature`, `/implement-plan`, `/sync-template`)
+- `.opencode/commands/` — custom OpenCode slash commands (`/plan-feature`, `/implement-plan`, `/ship`, `/sync-template`)
 - `docs/` — documentation: map & lifecycle rules (`docs/README.md`), architecture skeleton (`docs/structure.md`), ADR log (`docs/adr/decisions.md`), transient work docs (`docs/work/`)
 - `.github/workflows/ci.yml` — CI quality gate (lint + type-check + tests)
