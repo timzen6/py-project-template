@@ -11,7 +11,7 @@ and, for significant choices, in `adr/decisions.md`.
 py-project-template/
 ├── AGENTS.md                  # AI agent rules (generic conventions + project-specific section)
 ├── opencode.json              # OpenCode config: instructions + permission allowlists
-├── .opencode/commands/        # Custom OpenCode slash commands (plan-feature, implement-plan, sync-template)
+├── .opencode/commands/        # Custom OpenCode slash commands (plan-feature, implement-plan, ship, sync-template)
 ├── pyproject.toml             # uv project, deps, Ruff/MyPy/Pytest config
 ├── justfile                   # task runner: just check / just test / just app / just pc
 ├── src/
