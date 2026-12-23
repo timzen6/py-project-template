@@ -2,10 +2,6 @@
   "$schema": "https://opencode.ai/config.json",
   // Default model for the build agent.
   "model": "mistral/mistral-5-flash",
-  // Always-on instruction files — repo invariants live here (AGENTS.md), not in skills
-  "instructions": [
-    "AGENTS.md"
-  ],
   "agents": {
     // Lightweight built-in title generation.
     "title": {
@@ -18,8 +14,8 @@
         // Last-match agent rules override the wildcard; repeat sensitive denies explicitly.
         { "action": "edit", "resource": ".env", "effect": "deny" },
         { "action": "edit", "resource": ".env.*", "effect": "deny" },
-        { "action": "edit", "resource": ".env.example", "effect": "allow" },
         { "action": "edit", "resource": "**/.env*", "effect": "deny" },
+        { "action": "edit", "resource": ".env.example", "effect": "allow" },
         { "action": "edit", "resource": "**/.git/**", "effect": "deny" },
         { "action": "edit", "resource": "~/.ssh/**", "effect": "deny" },
         { "action": "edit", "resource": "~/.aws/**", "effect": "deny" },
@@ -65,11 +61,8 @@
     { "action": "shell", "resource": "wc *", "effect": "allow" },
     { "action": "shell", "resource": "pwd", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
-    { "action": "shell", "resource": "git status", "effect": "allow" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },
-    { "action": "shell", "resource": "git diff", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
-    { "action": "shell", "resource": "git log", "effect": "allow" },
     { "action": "shell", "resource": "git log *", "effect": "allow" },
     { "action": "shell", "resource": "git show *", "effect": "allow" },
     { "action": "shell", "resource": "git branch", "effect": "allow" },
