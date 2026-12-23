@@ -13,7 +13,7 @@ py-project-template/
 ├── opencode.jsonc             # OpenCode config (JSONC, comments allowed): instructions + permission allowlists
 ├── .opencode/commands/        # Custom OpenCode slash commands (plan-feature, implement-plan, ship, sync-template)
 ├── pyproject.toml             # uv project, deps, Ruff/MyPy/Pytest config
-├── justfile                   # task runner: just check / just test / just app / just pc
+├── justfile                   # task runner: just verify / just app
 ├── src/
 │   ├── main.py                # CLI entrypoint (loguru initialized here, once)
 │   ├── settings.py            # pydantic-settings configuration (src/settings.py)

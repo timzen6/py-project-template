@@ -5,19 +5,13 @@ set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 default:
     @just --list
 
-# Run pre-commit checks on all files
-pc:
+# Run the complete quality gate
+verify:
     uv run pre-commit run --all-files
-
-# Run CI quality checks (lint, format, type-check)
-check:
     uv run ruff check .
     uv run ruff format --check .
-    uv run mypy src
-
-# Run tests (e.g. just test -k foo)
-test *args:
-    uv run pytest {{args}}
+    uv run mypy --strict src
+    uv run pytest
 
 # Launch the Streamlit app
 app:

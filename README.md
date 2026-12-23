@@ -44,11 +44,8 @@ cd <projektname> && devkit repo-setup --no-streamlit
 # Install dependencies (including the optional Streamlit UI)
 uv sync --extra ui
 
-# Lint, format check, and type-check
-uv run just check
-
-# Run the test suite
-uv run just test
+# Run the complete quality gate
+uv run just verify
 
 # Launch the Streamlit app
 uv run just app
@@ -61,4 +58,4 @@ uv run just app
 - `AGENTS.md` — AI agent conventions & rules (loaded via `opencode.jsonc` instructions)
 - `.opencode/commands/` — custom OpenCode slash commands (`/plan-feature`, `/implement-plan`, `/ship`, `/sync-template`)
 - `docs/` — documentation: map & lifecycle rules (`docs/README.md`), architecture skeleton (`docs/structure.md`), ADR log (`docs/adr/decisions.md`), transient work docs (`docs/work/`)
-- `.github/workflows/ci.yml` — CI quality gate (lint + type-check + tests)
+- `.github/workflows/ci.yml` — CI quality gate (`uv run just verify`)
