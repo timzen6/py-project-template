@@ -18,6 +18,7 @@
         // Last-match agent rules override the wildcard; repeat sensitive denies explicitly.
         { "action": "edit", "resource": ".env", "effect": "deny" },
         { "action": "edit", "resource": ".env.*", "effect": "deny" },
+        { "action": "edit", "resource": ".env.example", "effect": "allow" },
         { "action": "edit", "resource": "**/.env*", "effect": "deny" },
         { "action": "edit", "resource": "**/.git/**", "effect": "deny" },
         { "action": "edit", "resource": "~/.ssh/**", "effect": "deny" },
