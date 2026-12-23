@@ -17,8 +17,8 @@ duplicate that content here.
 - **Clean bash commands:** The bash tool already runs in the repository root — never prepend `cd <path> &&` to commands. Run allowlisted commands directly (for example, `uv run just verify`) without chaining (`&&`, `;`) or piping through `tail`/`head`.
 - **Git hygiene:**
   - Always use **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`).
-  - **Never commit directly to `main`.** All work happens on a feature branch (`feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `chore/<slug>`) and lands via a Pull Request — this includes plan files in `docs/work/plans/`; there is no exception for committing plans to `main`.
-  - **Always branch from fresh `origin/main`:** run `git fetch origin main`, then create branches via `git checkout -b <type>/<nr>-<slug> origin/main` — never from a stale local `main` or another feature branch.
+  - **Never commit directly to `main`.** All work happens on a branch named `<type>/<nr>-<slug>` using `feat/`, `fix/`, or `chore/` and lands via a Pull Request — this includes plan files in `docs/work/plans/`; there is no exception for committing plans to `main`.
+  - **Start implementations with `just new-branch <type>/<nr>-<slug>`:** the working tree must be clean, including untracked files, and the name must be a valid Git branch that does not exist locally or on `origin`. After these checks, the recipe fetches `origin/main`, creates and checks out the branch from it, then **immediately creates the remote branch** with `git push -u origin <name>`. OpenCode requires confirmation before running the recipe. Never branch from a stale local `main` or another feature branch.
   - **Stay on the existing branch for follow-ups:** PR review feedback and follow-up fixes for an open PR/issue go on the existing feature branch and are pushed there — never open a second branch for them.
   - Never run blind `git add .` or `git add -A`. Stage modified files explicitly (`git add <file>`).
   - **Never stage or modify** files inside `docs/work/ideas/` unless the user explicitly asks you to.
