@@ -10,7 +10,7 @@ verify:
     uv run ruff check .
     uv run ruff format --check .
     uv run mypy --strict src
-    uv run pytest
+    uv run pytest -q --tb=short
 
 # Run pre-commit locally on all files
 pc:
@@ -18,7 +18,7 @@ pc:
 
 # Run focused tests (e.g. just test -k foo)
 test *args:
-    uv run pytest {{args}}
+    uv run pytest -q --tb=short {{args}}
 
 # Launch the Streamlit app
 app:

@@ -1,49 +1,19 @@
 # Project Architecture & Structure
 
-Living skeleton of this template. Keep this file in sync with the actual layout when
-the structure changes. Project-specific modules (domain logic, ETL, extra pages) extend
-this skeleton — document them in the **Project-Specific Rules** section of `AGENTS.md`
-and, for significant choices, in `adr/decisions.md`.
+This document records stable directory responsibilities and dependency direction.
+Project setup, stack, and detailed layout belong in the root `README.md`.
 
-## Layout
+## Top-level responsibilities
 
-```text
-py-project-template/
-├── AGENTS.md                  # AI agent rules (generic conventions + project-specific section)
-├── opencode.jsonc             # OpenCode config (JSONC, comments allowed): instructions + permission allowlists
-├── .opencode/commands/        # Slash commands: plan-feature, implement-plan, ship, fix-ci, review, sync-template
-├── pyproject.toml             # uv project, deps, Ruff/MyPy/Pytest config
-├── justfile                   # task runner: just verify / just test / just pc / just app
-├── src/
-│   ├── main.py                # CLI entrypoint (loguru initialized here, once)
-│   ├── settings.py            # pydantic-settings configuration (src/settings.py)
-│   └── app/                   # OPTIONAL Streamlit MVC skeleton — removable in pure-Python projects
-│       ├── 00_Startpage.py    #   app entry script (thin)
-│       ├── pages/             #   thin controllers: wire logic to views, no calculations
-│       ├── logic/             #   pure-Python data/processing layer (no st.* calls)
-│       └── views/             #   pure rendering (st.* / Plotly), receives prepared data
-├── tests/                     # Pytest suite
-├── data/                      # local data files (gitignored except .gitkeep)
-└── docs/                      # this documentation (see docs/README.md)
-```
+- `src/` contains application code.
+- `tests/` verifies application behavior and depends on `src/`; application code does not depend on tests.
+- `data/` holds local project data and is not an application-code dependency.
+- `docs/` records rationale, directory responsibilities, and dependency direction.
+- `.opencode/` contains reusable agent commands and configuration.
+- `.github/` contains repository automation and collaboration configuration.
 
-## Core Principles
+## Dependency direction
 
-- **Configuration:** all settings via `pydantic-settings` in `src/settings.py` (env / `.env`).
-- **Logging:** `loguru` configured exactly once at the entrypoint; modules only import the logger.
-- **Data processing:** Polars eager `DataFrame` with method chaining (pandas only at the I/O boundary).
-- **Storage:** all file writes are atomic (write `.tmp` → rename) using `pathlib.Path`.
-
-## Optional Streamlit MVC (`src/app/`)
-
-| Layer | Path | Responsibility |
-| :--- | :--- | :--- |
-| Pages (controllers) | `src/app/pages/`, `src/app/00_Startpage.py` | Thin entrypoints; wire logic → views; no calculation logic |
-| Logic (model) | `src/app/logic/` | Pure-Python fetching/caching/processing; returns DataFrames or plain data; no `st.*` calls |
-| Views | `src/app/views/` | Pure UI rendering; never reads files directly |
-
-Simple feature → one file per layer (`logic/foo.py` + `views/foo.py`); complex feature →
-a subdirectory package with `__init__.py` (e.g., `logic/stock_detail/`).
-
-**Escape hatch:** very simple pages can skip the MVC split entirely and be implemented in
-a single file (e.g., directly in the page script) — use MVC only when a page needs it.
+Keep dependencies flowing from entrypoints and presentation toward application logic. Core logic
+must not depend on presentation frameworks, and tests exercise application code without becoming
+runtime dependencies.
