@@ -44,11 +44,14 @@ cd <projektname> && devkit repo-setup --no-streamlit
 # Install dependencies (including the optional Streamlit UI)
 uv sync --extra ui
 
-# Lint, format check, and type-check
-uv run just check
+# Run the complete quality gate
+uv run just verify
 
-# Run the test suite
-uv run just test
+# Run focused tests during iteration
+uv run just test -k <test-name>
+
+# Run pre-commit locally on all files
+uv run just pc
 
 # Launch the Streamlit app
 uv run just app
@@ -59,6 +62,6 @@ uv run just app
 - `src/` — package source (`src.main` CLI entrypoint, `src/app/` Streamlit MVC skeleton: thin page entrypoints like `00_Startpage.py`, pure-Python `logic/`, rendering `views/`, extra pages in `pages/`)
 - `tests/` — Pytest suite
 - `AGENTS.md` — AI agent conventions & rules (loaded via `opencode.jsonc` instructions)
-- `.opencode/commands/` — custom OpenCode slash commands (`/plan-feature`, `/implement-plan`, `/ship`, `/sync-template`)
+- `.opencode/commands/` — custom OpenCode slash commands (`/plan-feature`, `/implement-plan`, `/ship`, `/fix-ci`, `/review`, `/sync-template`)
 - `docs/` — documentation: map & lifecycle rules (`docs/README.md`), architecture skeleton (`docs/structure.md`), ADR log (`docs/adr/decisions.md`), transient work docs (`docs/work/`)
-- `.github/workflows/ci.yml` — CI quality gate (lint + type-check + tests)
+- `.github/workflows/ci.yml` — CI quality gate (`uv run just verify`)
