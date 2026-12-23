@@ -7,11 +7,18 @@ default:
 
 # Run the complete quality gate
 verify:
-    uv run pre-commit run --all-files
     uv run ruff check .
     uv run ruff format --check .
     uv run mypy --strict src
     uv run pytest
+
+# Run pre-commit locally on all files
+pc:
+    uv run pre-commit run --all-files
+
+# Run focused tests (e.g. just test -k foo)
+test *args:
+    uv run pytest {{args}}
 
 # Launch the Streamlit app
 app:

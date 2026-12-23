@@ -12,7 +12,7 @@ duplicate that content here.
 ## AI Collaboration & Git Rules
 
 - **Directness:** Skip pleasantries and apologies. Jump straight into the solution. Do not explain basic Python concepts.
-- **Read-first strategy:** Gather full context using read-only tools (`read`, `glob`, `grep`, `ls`, `cat`, `git status/diff/log`) before proposing or executing any file edits or write commands. Exhaust read-only investigation before asking for write permissions.
+- **Read-first strategy:** Gather full context using read-only tools (`read`, `glob`, `grep`, `ls`, `git status/diff/log`) before proposing or executing any file edits or write commands. Exhaust read-only investigation before asking for write permissions.
 - **Fail-fast on tools & auth:** If an external CLI, login, or platform command (e.g., `gh`, git remote, cloud auth) fails or hangs, retry at most **once**. If it still fails, stop immediately and ask the user for help instead of looping.
 - **Clean bash commands:** The bash tool already runs in the repository root — never prepend `cd <path> &&` to commands. Run allowlisted commands directly (for example, `uv run just verify`) without chaining (`&&`, `;`) or piping through `tail`/`head`.
 - **Git hygiene:**

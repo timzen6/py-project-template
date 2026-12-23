@@ -11,9 +11,9 @@ and, for significant choices, in `adr/decisions.md`.
 py-project-template/
 ├── AGENTS.md                  # AI agent rules (generic conventions + project-specific section)
 ├── opencode.jsonc             # OpenCode config (JSONC, comments allowed): instructions + permission allowlists
-├── .opencode/commands/        # Custom OpenCode slash commands (plan-feature, implement-plan, ship, sync-template)
+├── .opencode/commands/        # Slash commands: plan-feature, implement-plan, ship, fix-ci, review, sync-template
 ├── pyproject.toml             # uv project, deps, Ruff/MyPy/Pytest config
-├── justfile                   # task runner: just verify / just app
+├── justfile                   # task runner: just verify / just test / just pc / just app
 ├── src/
 │   ├── main.py                # CLI entrypoint (loguru initialized here, once)
 │   ├── settings.py            # pydantic-settings configuration (src/settings.py)
