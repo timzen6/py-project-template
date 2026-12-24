@@ -220,3 +220,6 @@ playground/
 
 # LLM context inputs
 llm_inputs/
+
+# Transient local codebase audit snapshots
+docs/work/audits/
