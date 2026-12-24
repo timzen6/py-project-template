@@ -17,7 +17,8 @@
         { "action": "edit", "resource": "**/.git/**", "effect": "deny" },
         { "action": "edit", "resource": "~/.ssh/**", "effect": "deny" },
         { "action": "edit", "resource": "~/.aws/**", "effect": "deny" },
-        { "action": "edit", "resource": "/etc/**", "effect": "deny" }
+        { "action": "edit", "resource": "/etc/**", "effect": "deny" },
+        { "action": "edit", "resource": "docs/work/ideas/**", "effect": "deny" }
       ]
     }
   },
@@ -59,6 +60,7 @@
     { "action": "edit", "resource": "~/.ssh/**", "effect": "deny" },
     { "action": "edit", "resource": "~/.aws/**", "effect": "deny" },
     { "action": "edit", "resource": "/etc/**", "effect": "deny" },
+    { "action": "edit", "resource": "docs/work/ideas/**", "effect": "deny" },
 
     { "action": "glob", "resource": "*", "effect": "allow" },
     { "action": "grep", "resource": "*", "effect": "allow" },
@@ -106,6 +108,10 @@
     { "action": "shell", "resource": "cat ~/.ssh/*", "effect": "deny" },
     { "action": "shell", "resource": "cat ~/.aws/*", "effect": "deny" },
     { "action": "shell", "resource": "git push --force*", "effect": "deny" },
-    { "action": "shell", "resource": "git push -f*", "effect": "deny" }
+    { "action": "shell", "resource": "git push -f*", "effect": "deny" },
+
+    // Allow read-only Ruff diagnostics without permission prompts.
+    { "action": "shell", "resource": "uv run ruff check*", "effect": "allow" },
+    { "action": "shell", "resource": "uv run ruff check*--fix*", "effect": "ask" }
   ]
 }
