@@ -3,13 +3,18 @@ description: Read-only diff review for correctness, complexity, and test quality
 agent: plan
 ---
 
-Perform a strict **Read-Only Review** of this branch against `origin/main` (or only `$ARGUMENTS` if a path/range is provided; never interpolate `$ARGUMENTS` into shell commands). **DO NOT modify any files.**
+Perform a strict **Read-Only Review** of this branch against `origin/main` (or only `$ARGUMENTS` if a path/range is provided; never interpolate `$ARGUMENTS` into shell commands). **DO NOT modify any files, caches, or lockfiles.**
 
-Run `uv run just verify` and report its status alongside the review.
+Run non-mutating, cache-disabled static checks in the existing environment and report their status alongside the review:
+- `uv run --no-sync ruff check --no-cache`
+- `uv run --no-sync ruff format --check --no-cache`
+- `uv run --no-sync mypy --cache-dir=/dev/null src`
+
+Do **not** run `pytest` or `uv run just verify` during a read-only review; explicitly note that tests were not re-executed here (covered by build/CI).
 
 ## Review Lenses
 1. **Correctness & Contracts:** Find real bugs, broken invariants, swallowed errors, and missing behavioral tests for changed logic.
-2. **Consolidation & Boundary Leaks:** Look for duplicated logic, leaky module or layer boundaries, dead abstractions, and unnecessary parallel paths.
+2. **Consolidation & Boundary Leaks:** Look for duplicated logic, architecture or layer-boundary violations defined in `AGENTS.md` or `docs/structure.md`, read paths instantiating write stacks, dead/single-use abstractions, unnecessary parallel paths, or spikes/unnecessary dependencies.
 3. **Test Hygiene:** Check for tests without meaningful assertions, leaked filesystem or external state, over-mocking, and unnecessary shared test fixtures.
 
 ## Output
