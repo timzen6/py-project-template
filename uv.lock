@@ -1053,7 +1053,7 @@ dev = [
 requires-dist = [
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "plotly", marker = "extra == 'ui'", specifier = ">=5.18.0" },
-    { name = "polars", specifier = ">=0.20.0" },
+    { name = "polars", specifier = ">=1.36.1" },
     { name = "pydantic", specifier = ">=2.0.0" },
     { name = "pydantic-settings", specifier = ">=2.0.0" },
     { name = "streamlit", marker = "extra == 'ui'", specifier = ">=1.30.0" },

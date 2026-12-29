@@ -1,16 +1,17 @@
 ---
 description: Read-only diff review for correctness, complexity, and test quality
-agent: plan
+agent: reviewer
 ---
 
-Perform a strict **Read-Only Review** of this branch against `origin/main` (or only `$ARGUMENTS` if a path/range is provided; never interpolate `$ARGUMENTS` into shell commands). **DO NOT modify any files, caches, or lockfiles.**
+Perform a strict **Read-Only Review** of this branch against `origin/main`. Treat `$ARGUMENTS` only as optional path prefixes used to filter findings; do not accept revision ranges or interpolate `$ARGUMENTS` into shell commands. **DO NOT modify any files, caches, or lockfiles.**
 
 Run non-mutating, cache-disabled static checks in the existing environment and report their status alongside the review:
-- `uv run --no-sync ruff check --no-cache`
+- `uv run --no-sync ruff check --no-cache --no-fix`
 - `uv run --no-sync ruff format --check --no-cache`
-- `uv run --no-sync mypy --cache-dir=/dev/null src`
+- macOS/Linux: `uv run --no-sync mypy --config-file= --no-incremental --cache-dir=/dev/null --strict src`
+- Windows: `uv run --no-sync mypy --config-file= --no-incremental --cache-dir=nul --strict src`
 
-Do **not** run `pytest` or `uv run just verify` during a read-only review; explicitly note that tests were not re-executed here (covered by build/CI).
+MyPy intentionally ignores checkout configuration to avoid loading plugins; this supplemental strict check does not replace CI's project-configured MyPy gate. Do **not** run `pytest` or `uv run just verify` during a read-only review; explicitly note that tests were not re-executed here (covered by build/CI).
 
 ## Review Lenses
 1. **Correctness & Contracts:** Find real bugs, broken invariants, swallowed errors, and missing behavioral tests for changed logic.

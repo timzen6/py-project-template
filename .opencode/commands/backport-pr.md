@@ -19,8 +19,7 @@ You are backporting proven, generic workflow/tooling improvements into **`timzen
 
 ## Step 2 — Apply Approved Backports (Only After Explicit Confirmation)
 
-1. **Branch:** Follow `AGENTS.md` — fetch `origin/main` and create a fresh branch:
-   `git checkout -b chore/backport-<source-repo>-<YYYYMMDD> origin/main`
+1. **Branch:** Follow `AGENTS.md` — run `just new-branch chore/backport-<source-repo>-<YYYYMMDD>` to fetch `origin/main`, create a fresh branch, and push it upstream.
 2. **Apply only approved generic changes:**
    - Preserve clear generic vs. project-specific section markers.
    - Verify no downstream project names, domain terms, personal paths, or project-specific dependencies leaked into the diff.

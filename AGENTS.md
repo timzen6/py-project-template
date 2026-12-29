@@ -15,7 +15,7 @@ that content here.
 - **Clean shell commands:** Run commands from the repository root. Follow tool permission rules and avoid unnecessary chaining or output-piping.
 - **Git hygiene:**
   - Use **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`); do not commit directly to `main`.
-  - Create branches from fresh `origin/main` and use pull requests. Keep follow-up work on the existing branch.
+  - Create branches from fresh `origin/main` with `just new-branch <name>` (the recipe fetches, creates, and pushes the branch via `devkit`). Keep follow-up work on the existing branch and use pull requests.
   - Stage files explicitly; never use `git add .` or `git add -A`.
 - **Verify before finishing:** Run `uv run just verify` after code changes and resolve failures before handing over or opening a PR.
 
