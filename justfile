@@ -5,9 +5,9 @@ set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 default:
     @just --list
 
-# Create and push a new branch from the latest origin/main via devkit
-new-branch name:
-    devkit new-branch {{name}}
+# Create and push from origin/main via devkit; export the name rather than interpolating it into shell source.
+new-branch $name:
+    {{ if os_family() == "windows" { "devkit new-branch \"$env:name\" --base origin/main" } else { "devkit new-branch \"$name\" --base origin/main" } }}
 
 # Run the complete quality gate
 verify:

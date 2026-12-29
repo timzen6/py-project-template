@@ -1,30 +1,34 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // Default model for the build agent.
+  // Fallback default model; agent and command overrides select variants.
   "model": "mistral/mistral-5-flash",
   "agents": {
     // Lightweight built-in title generation.
     "title": {
-      "model": "mistral/mistral-5-nano"
+      "model": "mistral/mistral-5-nano#low"
     },
-    // Inherit scoped project edit permissions and repeat sensitive denies explicitly.
+    "explore": {
+      "model": "mistral/mistral-5-nano#low"
+    },
     "build": {
+      "model": "mistral/mistral-5-flash#high",
       "permissions": [
-        { "action": "edit", "resource": ".env", "effect": "deny" },
-        { "action": "edit", "resource": ".env.*", "effect": "deny" },
-        { "action": "edit", "resource": "**/.env", "effect": "deny" },
-        { "action": "edit", "resource": "**/.env.*", "effect": "deny" },
-        { "action": "edit", "resource": ".env.example", "effect": "allow" },
-        { "action": "edit", "resource": "**/.env.example", "effect": "allow" },
-        { "action": "edit", "resource": "**/.git/**", "effect": "deny" },
-        { "action": "edit", "resource": "~/.ssh/**", "effect": "deny" },
-        { "action": "edit", "resource": "~/.aws/**", "effect": "deny" },
-        { "action": "edit", "resource": "/etc/**", "effect": "deny" },
-        { "action": "edit", "resource": "docs/work/ideas/**", "effect": "deny" }
+        { "action": "task", "resource": "reviewer", "effect": "deny" }
       ]
     },
     "plan": {
-      "model": "requesty/gpt-6.2-sol@eu"
+      "model": "requesty/gpt-6.2-sol@eu",
+      "permissions": [
+        { "action": "task", "resource": "reviewer", "effect": "deny" }
+      ]
+    },
+    "build-deep": {
+      "description": "Frontier fallback builder; use /build-deep to select the agent and model together",
+      "mode": "primary",
+      "model": "requesty/gpt-6.2-sol@eu",
+      "permissions": [
+        { "action": "task", "resource": "reviewer", "effect": "deny" }
+      ]
     }
   },
   "permissions": [
@@ -82,8 +86,11 @@
     { "action": "shell", "resource": "wc *", "effect": "allow" },
     { "action": "shell", "resource": "pwd", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "git status", "effect": "allow" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log", "effect": "allow" },
     { "action": "shell", "resource": "git log *", "effect": "allow" },
     { "action": "shell", "resource": "git show *", "effect": "allow" },
     { "action": "shell", "resource": "git branch", "effect": "allow" },
@@ -92,6 +99,7 @@
     { "action": "shell", "resource": "git branch -r*", "effect": "allow" },
     { "action": "shell", "resource": "git remote -v", "effect": "allow" },
     { "action": "shell", "resource": "git branch --show-current", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files", "effect": "allow" },
     { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
     // Fetching main is allowed; branch creation and upstream pushes require confirmation.
     { "action": "shell", "resource": "git fetch origin main", "effect": "allow" },
@@ -100,7 +108,9 @@
     { "action": "shell", "resource": "gh issue view *", "effect": "allow" },
     { "action": "shell", "resource": "gh pr status*", "effect": "allow" },
     { "action": "shell", "resource": "gh pr list*", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr view", "effect": "allow" },
     { "action": "shell", "resource": "gh pr view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr diff", "effect": "allow" },
     { "action": "shell", "resource": "gh pr diff *", "effect": "allow" },
     { "action": "shell", "resource": "gh run list*", "effect": "allow" },
     { "action": "shell", "resource": "gh run view*", "effect": "allow" },
@@ -121,10 +131,11 @@
     { "action": "shell", "resource": "uv run ruff check*", "effect": "allow" },
     { "action": "shell", "resource": "uv run ruff check*--fix*", "effect": "ask" },
 
-    // Allow read-only, cache-disabled static checks (for /review and /audit-codebase):
-    { "action": "shell", "resource": "uv run --no-sync ruff check --no-cache*", "effect": "allow" },
+    // Allow read-only, cache-disabled static checks (for /review, /review-deep, and /audit-codebase):
+    { "action": "shell", "resource": "uv run --no-sync ruff check --no-cache --no-fix*", "effect": "allow" },
     { "action": "shell", "resource": "uv run --no-sync ruff check --no-cache*--fix*", "effect": "ask" },
     { "action": "shell", "resource": "uv run --no-sync ruff format --check --no-cache*", "effect": "allow" },
-    { "action": "shell", "resource": "uv run --no-sync mypy --cache-dir=/dev/null*", "effect": "allow" }
+    { "action": "shell", "resource": "uv run --no-sync mypy --config-file= --no-incremental --cache-dir=/dev/null --strict --ignore-missing-imports src", "effect": "allow" },
+    { "action": "shell", "resource": "uv run --no-sync mypy --config-file= --no-incremental --cache-dir=nul --strict --ignore-missing-imports src", "effect": "allow" }
   ]
 }
