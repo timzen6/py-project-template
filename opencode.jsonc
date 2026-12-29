@@ -92,6 +92,7 @@
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
     { "action": "shell", "resource": "git log", "effect": "allow" },
     { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "devkit pr-diff --base origin/main --output - --no-fetch --no-clipboard", "effect": "allow" },
     { "action": "shell", "resource": "git show *", "effect": "allow" },
     { "action": "shell", "resource": "git branch", "effect": "allow" },
     { "action": "shell", "resource": "git branch --list*", "effect": "allow" },
