@@ -29,5 +29,5 @@ You are in **Implementation Mode**. Execute the plan identified by `$ARGUMENTS`:
 
      </details>
      ```
-   - For non-trivial multi-file changes, remind the user in the handover to run `/review` on the draft PR before manual review (skip `/review` for trivial deletion-only `/ship` PRs).
+   - For non-trivial multi-file changes, remind the user in the handover to run `/review` on the draft PR before manual review; suggest `/review-deep` for complex, architectural, security-critical, or domain-heavy changes (skip reviews for trivial deletion-only `/ship` PRs).
 6. **User Verification Handover:** Tell the user clearly **how and where to test**: exact `pytest` / CLI commands to run and specific UI views, interactions, or edge cases to inspect.
