@@ -7,7 +7,7 @@ Ruff, MyPy, Pytest, and an optional Streamlit UI.
 
 - **Package & dependency management:** `uv` (`pyproject.toml` + `uv.lock`)
 - **Python:** 3.12 (see `.python-version`)
-- **Lint & format:** Ruff (`line-length = 100`, rules `E, W, F, I, B, UP, N`)
+- **Lint & format:** Ruff (`line-length = 100`, rules `E, W, F, I, B, UP, N, C901, SIM, TC`)
 - **Type checking:** MyPy (`strict = true`)
 - **Tests:** Pytest (`tests/`)
 - **Task runner:** `just` (see `justfile`)
