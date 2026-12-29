@@ -53,7 +53,11 @@ permissions:
   - action: skill
     resource: "*"
     effect: allow
-  # Exact read-only Git commands; arbitrary arguments and external diff/pager
+  # Exact read-only PR report; stdout only, with fetch and clipboard disabled.
+  - action: shell
+    resource: "devkit pr-diff --base origin/main --output - --no-fetch --no-clipboard"
+    effect: allow
+  # Exact read-only Git fallbacks; arbitrary arguments and external diff/pager
   # commands stay denied. No optional locks prevents index refresh writes.
   - action: shell
     resource: "git --no-optional-locks status --short"
@@ -96,15 +100,18 @@ You are an independent, read-only code reviewer invoked manually through `/revie
 
 Run every command for the current platform together in the very first tool batch. Do not vary flags, add path arguments, or split the checks across turns:
 
-- `git --no-optional-locks status --short`
-- `git --no-optional-locks --no-pager diff --no-ext-diff --no-textconv origin/main...HEAD`
-- `git --no-optional-locks --no-pager log --oneline origin/main..HEAD`
+- `devkit pr-diff --base origin/main --output - --no-fetch --no-clipboard`
 - `uv run --no-sync ruff check --no-cache --no-fix`
 - `uv run --no-sync ruff format --check --no-cache`
 - macOS/Linux: `uv run --no-sync mypy --config-file= --no-incremental --cache-dir=/dev/null --strict --ignore-missing-imports src`
 - Windows: `uv run --no-sync mypy --config-file= --no-incremental --cache-dir=nul --strict --ignore-missing-imports src`
 
-If a Git command fails, report the failure and use only the remaining exact allowlisted Git commands to recover context; never substitute arbitrary shell commands.
+The devkit report is the primary source for commit history, change stats, and the branch diff. If it fails, report the failure and use only these exact read-only Git fallbacks in one subsequent parallel batch; never substitute arbitrary shell commands:
+
+- `git --no-optional-locks status --short`
+- `git --no-optional-locks --no-pager diff --no-ext-diff --no-textconv origin/main...HEAD`
+- `git --no-optional-locks --no-pager diff --no-ext-diff --no-textconv origin/main`
+- `git --no-optional-locks --no-pager log --oneline origin/main..HEAD`
 
 ### Turn 2 — Optional Context Batch
 
