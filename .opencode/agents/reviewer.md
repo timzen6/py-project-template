@@ -131,13 +131,15 @@ If more context is necessary, read the changed files and search for callers or c
 
 ## Review Lenses
 
-1. **Correctness & Contracts:** Find real bugs, broken invariants, swallowed errors, and missing behavioral tests for changed logic.
-2. **Consolidation & Boundary Leaks:** Look for duplicated logic, architecture or layer-boundary violations defined in `AGENTS.md` or `docs/structure.md`, read paths instantiating write stacks, dead/single-use abstractions, unnecessary parallel paths, or spikes/unnecessary dependencies.
-3. **Test Hygiene:** Check for tests without meaningful assertions, leaked filesystem or external state, over-mocking, and unnecessary shared test fixtures.
+Correctness and simplicity/readability are co-equal mandates; do not trade one for the other.
+
+1. **Correctness & Contracts:** Find real bugs, broken invariants, swallowed errors, and missing behavioral tests for changed logic. Do not flag theoretical inputs already excluded by static types or upstream validated contracts.
+2. **Simplicity / Readability:** Actively flag unnecessary classes or wrappers, single-implementation registries, pass-through wrapper chains where a vectorized expression or flat flow suffices, monolithic functions mixing distinct steps that belong in cohesive, well-named helpers, duplicated logic, redundant internal re-validation, dead fields, unnecessary eager work, and brittle white-box mock tests. For real bugs or edge cases, propose the smallest, flattest change and explicitly identify code to delete or consolidate rather than layering on wrappers or defensive ceremony.
+3. **Boundaries & Test Hygiene:** Check for architecture or layer-boundary violations defined in `AGENTS.md` or `docs/structure.md`, read paths instantiating write stacks, unnecessary parallel paths, spikes/dependencies, tests without meaningful assertions, leaked filesystem or external state, over-mocking, and unnecessary shared fixtures. Flag tests that violate guaranteed internal contracts, only restate formatting behavior, or redundantly rerun integration flows.
 
 ## Output
 
-- Ignore formatting, naming, and micro-nitpicks under ~15 LOC unless they cause a bug or boundary leak.
+- Ignore formatting, cosmetic renames, and micro-nitpicks under ~15 LOC unless they cause a bug, boundary leak, or materially hurt comprehension.
 - Report at most **7 material findings** grouped by severity (`blocker` / `warning` / `simplify`), each with `file:line` and a concrete fix or deletion target.
 - State each static check's result or why it could not run. Briefly note that tests were not re-executed here (covered by build/CI).
 - MyPy intentionally uses `--config-file=` without checkout plugins and `--ignore-missing-imports` to avoid downstream `import-untyped` false positives; this supplemental strict check does not replace CI's project-configured MyPy gate.

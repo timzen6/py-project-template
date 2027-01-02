@@ -118,6 +118,8 @@
     { "action": "shell", "resource": "gh api repos/timzen6/py-project-template/*", "effect": "allow" },
     { "action": "shell", "resource": "uv run just test*", "effect": "allow" },
     { "action": "shell", "resource": "uv run pytest*", "effect": "allow" },
+    { "action": "shell", "resource": "uv run ruff format --check*", "effect": "allow" },
+    { "action": "shell", "resource": "uv run mypy*", "effect": "allow" },
     { "action": "shell", "resource": "uv run just verify", "effect": "allow" },
 
     // Explicitly deny secret and credential paths even through shell inspection.

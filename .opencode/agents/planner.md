@@ -36,3 +36,8 @@ You are the repository's planning and codebase-audit agent. Keep this agent gene
 ## Hard Boundaries
 - Never edit application code, tests, configs, or `docs/work/ideas/`.
 - Never create Git branches or commit plan or audit files to `main`.
+
+## Planning Guardrails
+- **Spike-first for unfamiliar inputs:** For unfamiliar external files or third-party APIs, make the first implementation step a throwaway 30–60 LOC spike in `experiments/`, run against 3–5 real samples where available, and use the results to validate assumptions before locking schemas or batch architecture.
+- **Trusted Upstream Invariants:** Require one concise **Trusted Upstream Invariants** line under Implementation Steps naming existing schemas, helpers, or contracts to trust so the builder does not re-validate them.
+- **Right-sized PR slices:** Treat `<= 400` net LOC (`src` + `tests`) per PR as a soft vertical-slicing heuristic focused on compact, cohesive changes. Split larger features into independently verifiable PRs when doing so avoids dead intermediate code or temporary compatibility shims. Never use the guideline to justify unreadable code golf or skip clean helper encapsulation.
