@@ -16,6 +16,7 @@ that content here.
 - **Git hygiene:**
   - Use **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`); do not commit directly to `main`.
   - Create branches from fresh `origin/main` with `just new-branch <name>` (the recipe fetches, creates, and pushes the branch via `devkit`). Keep follow-up work on the existing branch and use pull requests.
+  - **Pre-PR subtraction:** Before finalizing a PR, review every touched `src/` and `tests/` file for redundant defensive checks, unnecessary eager work, unclear names, debugging scaffolding, and low-signal tests; delete or consolidate code where possible.
   - Stage files explicitly; never use `git add .` or `git add -A`.
 - **Verify before finishing:** Run `uv run just verify` after code changes and resolve failures before handing over or opening a PR.
 
@@ -24,6 +25,7 @@ that content here.
 ### 1. Polars & Data
 - **Mode:** Prefer eager `DataFrame` for readability; use `LazyFrame` for scans or heavy aggregations.
 - **Style:** Use method chaining.
+- **Vectorization:** Use vectorized Polars expressions (`pl.when`, `.over()`, `pl.coalesce`, `join_asof`) for column transformations. Do not use Python row loops (`iter_rows()`, `to_dicts()` loops) for column math or repeated per-entity `df.filter(...)` loops.
 - **Pandas:** Use only at I/O boundaries and convert to Polars immediately.
 
 ### 2. Configuration
@@ -41,7 +43,9 @@ that content here.
 
 ### 6. Code Quality & Anti-Creep
 - **Typing:** Use strict type hints (`mypy --strict`). Keep type-only imports under `if TYPE_CHECKING:`.
-- **Docstrings:** Explain only why or non-obvious invariants; do not restate types. Add or update module docstrings when touching non-trivial files, without repo-wide sweeps.
+- **Trust internal contracts:** Validate untrusted input once at external boundaries (ingestion, CLI, file I/O, or raw user input). Internal functions should use narrow static types and trust upstream validated models and DataFrame schemas rather than adding defensive re-validation for impossible states.
+- **Readable encapsulation:** Favor linear control flow over pass-through wrapper chains, but split monolithic functions into small, cohesive helpers that stay within the Ruff C901 gate. Avoid speculative abstractions.
+- **Docstrings & naming:** Use clear, intent-revealing names. Explain only why, upstream assumptions, or non-obvious invariants; do not restate types. Add or update module docstrings when touching non-trivial files, without repo-wide sweeps.
 - **Subtraction first:** Before adding code, look for an existing path to reuse or simplify. Prefer deleting or consolidating code over adding wrappers, flags, or parallel abstractions. Avoid overengineering and swallowed errors.
 - **Minimal, isolated tests:** Test observable behavior with explicit assertions. Isolate filesystem effects with temporary paths; keep single-use fixtures local rather than growing shared test setup.
 - **Documentation:** Keep project overview and setup in [README.md](README.md); put living architecture docs in `docs/`.

@@ -24,6 +24,10 @@ pc:
 test *args:
     uv run pytest -q --tb=short {{args}}
 
+# Bundle agent instructions and OpenCode files into a Markdown payload (global devkit CLI)
+agent-context:
+    devkit context --files AGENTS.md opencode.jsonc .opencode/commands/* .opencode/skills/*/* pyproject.toml .opencode/agents/*
+
 # Launch the Streamlit app
 app:
     uv run streamlit run src/app/00_Startpage.py
